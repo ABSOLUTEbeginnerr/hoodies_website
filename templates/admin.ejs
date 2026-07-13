@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link href="/css/output.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <title>Welcome to admin</title>
+</head>
+<body class="">
+    <form method="post" action="/create" class="grid min-h-screen w-full gap-2 place-items-center bg-gray-900">
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 " >
+            <input placeholder="hoodieName" name="hoodieName"  class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 " >
+            <input placeholder="hoodiePrice" name="hoodiePrice"  class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 " >
+            <input placeholder="hoodieColorsFront" disabled class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="black" name="blackFront" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="red" name="redFront" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="blue" name="blueFront" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="white" name="whiteFront" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="brown" name="brownFront" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="lightGray" name="lightGrayFront" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="darkGray" name="darkGrayFront" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="pink" name="pinkFront" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="beige" name="beigeFront" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 " >
+            <input placeholder="hoodieColorsBack" disabled class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="black" name="blackBack" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="red" name="redBack" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="blue" name="blueBack" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="white" name="whiteBack" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="brown" name="brownBack" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="lightGray" name="lightGrayBack" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="darkGray" name="darkGrayBack" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="pink" name="pinkBack" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="beige" name="beigeBack" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 " >
+            <input placeholder="hoodieColorsSide" disabled class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="black" name="blackSide" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="red" name="redSide" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="blue" name="blueSide" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="white" name="whiteSide" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="brown" name="brownSide" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="lightGray" name="lightGraySide" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="darkGray" name="darkGraySide" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="pink" name="pinkSide" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 ml-8 " >
+            <input placeholder="beige" name="beigeSide" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 " >
+            <input placeholder="hoodieFrontThumbnail" name="hoodieFrontThumbnail" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 " >
+            <input placeholder="hoodieBackThumbnail" name="hoodieBackThumbnail" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 " >
+            <input placeholder="hoodieSideThumbnail" name="hoodieSideThumbnail" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 " >
+            <input placeholder="hoodieAllViewsImage" name="hoodieAllViewsImage" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        <div class="flex flex-col items-center rounded-md bg-gray-50 p-1 " >
+            <input placeholder="hoodieDescription" name="hoodieDescription" class="w-96 border-none bg-transparent text-sm roboto-mono text-gray-900 focus:outline-none" />
+        </div>
+        
+
+        <button type="submit" class="btn bg-white">create hoodie</button>
+    </main>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "name": "chuckie-ejs-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A server-rendered e-commerce website built with Express, EJS, MongoDB, and Tailwind CSS.",
+  "main": "app.js",
+  "scripts": {
+    "dev": "concurrently \"npm:watch:css\" \"npm:watch:server\"",
+    "watch:server": "node --watch app.js",
+    "watch:css": "tailwindcss -i ./public/css/styles.css -o ./public/css/output.css --watch",
+    "build:css": "tailwindcss -i ./public/css/styles.css -o ./public/css/output.css --minify",
+    "start": "node app.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "express",
+    "ejs",
+    "mongodb",
+    "mongoose",
+    "tailwindcss",
+    "ecommerce"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.0",
+    "express-session": "^1.18.1",
+    "mongoose": "^8.7.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.0.1",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.13"
+  }
+}

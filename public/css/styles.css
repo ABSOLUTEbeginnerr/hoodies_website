@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.shadow-5-strong {
+--tw-shadow: 0 2px 25px -5px rgba(0, 0, 0, 1), 0 25px 21px -5px rgba(0, 0, 0, .1) !important;
+--tw-shadow-colored: 0 2px 25px -5px var(--tw-shadow-color), 0 25px 21px -5px var(--tw-shadow-color);
+box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.roboto-mono {
+  font-family: "Roboto Mono", monospace;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.blinking {
+    font-weight: bold;
+    font-size: 24px;
+    animation: blink 1s step-end infinite;
+}
+
+/* Cursor Blinking Effect */
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.autoShow{
+    animation: autoShowAnimation both;
+    animation-timeline: view(90% 0%);
+}
+
+@keyframes autoShowAnimation{
+    from{
+        opacity: 0;
+        transform: translateY(100px) scale(0.5);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0px) scale(1);
+    }
+}
+
+
+.product-count {
+    position: absolute;
+    top: 65%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: transparent;
+    color: #dad7cd;
+    border-radius: 0.25em; /* Adjust as needed */
+    padding: 0.6em 0.85em;
+    font-weight: bold;
+    line-height: 1;
+    text-align: center;
+    font-weight: bold;
+}
+.shopping-bag-container {
+    position: relative;
+    display: inline-block;
+}
+
+.shopping-bag-container svg {
+    display: block;
+}

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/output.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <title>chuckie.lb</title>
+    <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js" defer></script>
+    <style>
+        .card{
+            width: 350px;
+            height: auto;
+        }
+    </style>
+</head>
+<!-- component -->
+<body class="flex flex-col justify-center items-center">
+	<nav class="relative px-4 py-4 flex justify-between items-center bg-[#9c6644] w-full">
+		<a class="text-3xl font-bold leading-none" href="#">
+          <svg class="h-8" xmlns="http://www.w3.org/2000/svg" class="w-[100px] sm:w-[150px]" viewBox="0 0 262.5 91.92">
+            <defs>
+              <style>
+                .cls-1 {
+                  font-size: 64px;
+                }
+          
+                .cls-1, .cls-2 {
+                  fill: #dad7cd;
+                  font-family: "Roboto Mono", monospace;
+                  font-optical-sizing: auto;
+                  font-weight: 700;
+                  font-style: normal;
+                }
+          
+                .cls-2 {
+                  font-size: 30px;
+                }
+                
+              </style>
+            </defs>
+            <g id="Layer_1-2" data-name="Layer 1">
+              <text class="cls-1" transform="translate(0 54.19)"><tspan x="0" y="0">CHUCKIE</tspan></text>
+              <text class="cls-2" transform="translate(88.46 81.31)"><tspan x="0" y="0">shoes</tspan></text>
+            </g>
+          </svg>
+		</a>
+
+		<div class="lg:hidden">
+			<button class="navbar-burger flex items-center text-blue-600 p-3">
+				<svg class="block h-4 w-4 fill-current" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+					<title>Mobile menu</title>
+					<path d="M0 3h20v2H0V3zm0 6h20v2H0V9zm0 6h20v2H0v-2z"></path>
+				</svg>
+			</button>
+		</div>
+		<ul class="hidden absolute top-1/2 left-1/2 transform -translate-y-1/2 -translate-x-1/2 lg:flex lg:mx-auto lg:flex lg:items-center lg:w-auto lg:space-x-6">
+			<li><a class="text-sm text-gray-400 hover:text-gray-500" href="#">Home</a></li>
+			
+		</ul>
+		<a class="hidden lg:inline-block lg:ml-auto lg:mr-3 py-2 px-6 bg-gray-50 hover:bg-gray-100 text-sm text-gray-900 font-bold  rounded-xl transition duration-200" href="#">Sign In</a>
+		<a class="hidden lg:inline-block py-2 px-6 bg-blue-500 hover:bg-blue-600 text-sm text-white font-bold rounded-xl transition duration-200" href="#">Sign up</a>
+	</nav>
+  
+	<div class="navbar-menu relative z-50 hidden">
+		<div class="navbar-backdrop fixed inset-0 bg-gray-800 opacity-25"></div>
+		<nav class="fixed top-0 left-0 bottom-0 flex flex-col w-5/6 max-w-sm py-6 px-6 bg-white border-r overflow-y-auto">
+			<div class="flex items-center mb-8">
+				<a class="mr-auto text-3xl font-bold leading-none" href="#">
+					
+				</a>
+				<button class="navbar-close">
+					<svg class="h-6 w-6 text-gray-400 cursor-pointer hover:text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+					</svg>
+				</button>
+			</div>
+			<div>
+				<ul>
+					<li class="mb-1">
+						<a class="block p-4 text-sm font-semibold text-gray-400 hover:bg-blue-50 hover:text-blue-600 rounded" href="#">Home</a>
+					</li>
+					
+				</ul>
+			</div>
+			<div class="mt-auto">
+				<p class="my-4 text-xs text-center text-gray-400">
+					<span>Copyright © 2021</span>
+				</p>
+			</div>
+		</nav>
+	</div>
+  
+  
+    <div class="flex flex-col justify-center items-center gap-4 p-4 bg-gray-100 w-full">
+        <!-- Card 1 -->
+        <div class="card max-w-xs bg-white shadow-md rounded-lg overflow-hidden border border-gray-200 p-3">
+            <!-- Header with Brand and Model -->
+            <div class="flex justify-between items-center mb-3">
+            <div>
+                <h2 class="text-md font-semibold text-gray-800">Adidas Campus</h2>
+                <p class="text-xs text-gray-500">Color: Black</p>
+            </div>
+            <!-- "On Fire" Icon (can toggle on/off) -->
+            <div id="fire-icon" class="text-red-500 animate-pulse">
+                🔥
+            </div>
+            </div>
+
+            <!-- Shoe Image Placeholder -->
+            <div class="mb-3 w-full">
+            <img src="https://i.ibb.co/qg2gX66/adidas-campus-00s-green-cloud-white-1-1681af90-5871-46d8-a5a5-2a41c9a4b440.webp" alt="Shoe Image" class="w-[100px] h-auto object-cover">
+            </div>
+
+            <!-- Sizes Section -->
+            <div class="mb-3">
+            <label class="text-xs font-semibold text-gray-800">Sizes:</label>
+            <div class="flex gap-1 mt-1">
+                <span class="px-1 py-0.5 bg-gray-200 rounded text-xs">US 7</span>
+                <span class="px-1 py-0.5 bg-gray-200 rounded text-xs">US 8</span>
+                <span class="px-1 py-0.5 bg-gray-200 rounded text-xs">US 9</span>
+            </div>
+            </div>
+
+            <!-- Views Counter -->
+            <div class="flex items-center mb-3">
+            <span class="text-gray-500 text-xs">👀 Views:</span>
+            <span class="ml-2 text-gray-800 font-semibold text-xs">1234</span>
+            </div>
+
+            <!-- Price and Sale -->
+            <div class="flex items-center mb-3">
+            <p class="text-lg font-bold text-green-600">$80</p>
+            <span class="ml-2 bg-red-500 text-white text-xs font-semibold px-1.5 py-0.5 rounded">Sale</span>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col gap-2 align-bottom">
+                <button class="w-full text-center py-1 bg-blue-500 text-white text-sm rounded hover:bg-blue-600">
+                    More Details
+                </button>
+                <a href="https://wa.me/YOUR_PHONE_NUMBER" class="w-full text-center py-1 bg-green-500 text-white text-sm rounded hover:bg-green-600">
+                    Text Me on WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+  
+  
+  
+</body>
+
+<script>
+// Burger menus
+document.addEventListener('DOMContentLoaded', function() {
+    // open
+    const burger = document.querySelectorAll('.navbar-burger');
+    const menu = document.querySelectorAll('.navbar-menu');
+
+    if (burger.length && menu.length) {
+        for (var i = 0; i < burger.length; i++) {
+            burger[i].addEventListener('click', function() {
+                for (var j = 0; j < menu.length; j++) {
+                    menu[j].classList.toggle('hidden');
+                }
+            });
+        }
+    }
+
+    // close
+    const close = document.querySelectorAll('.navbar-close');
+    const backdrop = document.querySelectorAll('.navbar-backdrop');
+
+    if (close.length) {
+        for (var i = 0; i < close.length; i++) {
+            close[i].addEventListener('click', function() {
+                for (var j = 0; j < menu.length; j++) {
+                    menu[j].classList.toggle('hidden');
+                }
+            });
+        }
+    }
+
+    if (backdrop.length) {
+        for (var i = 0; i < backdrop.length; i++) {
+            backdrop[i].addEventListener('click', function() {
+                for (var j = 0; j < menu.length; j++) {
+                    menu[j].classList.toggle('hidden');
+                }
+            });
+        }
+    }
+});
+</script>
+</html>

@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link href="/css/output.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <title><%= hoodieData.hoodieName %></title>
+</head>
+
+<nav class="px-5 relative flex w-full flex-wrap items-center justify-between py-4 bg-[#3a5a40] shadow-5-strong rounded-b-2xl">
+    <div class="flex w-full items-center justify-between px-3">
+        <svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" class="w-[100px] sm:w-[150px]" viewBox="0 0 262.5 91.92">
+            <defs>
+              <style>
+                .cls-1 {
+                  font-size: 64px;
+                }
+          
+                .cls-1, .cls-2 {
+                    fill: #dad7cd;
+                    font-family: "Roboto Mono", monospace;
+                    font-optical-sizing: auto;
+                    font-weight: 700;
+                    font-style: normal;
+                  }
+          
+                .cls-2 {
+                  font-size: 30px;
+                }
+                
+              </style>
+            </defs>
+            <g id="Layer_1-2" data-name="Layer 1">
+              <text class="cls-1" transform="translate(0 54.19)"><tspan x="0" y="0">CHUCKIE</tspan></text>
+              <text class="cls-2" transform="translate(88.46 81.31)"><tspan x="0" y="0">hoodies</tspan></text>
+            </g>
+          </svg>
+
+          <div class="ms-5 flex w-[30%] items-center justify-end">
+    
+          
+            <a
+            class="mx-2 text-black/60 transition duration-200 hover:text-black/80 hover:ease-in-out focus:text-black/80 active:text-black/80 motion-reduce:transition-none dark:text-white/60 dark:hover:text-white/80 dark:focus:text-white/80 dark:active:text-white/80"
+            href="/shoppingcart">
+              <span class="[&>svg]:w-10">
+                <div class="shopping-bag-container">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-[30px] sm:w-[40px]">
+                    <path style="fill:#dad7cd;" d="M19,7H16V6A4,4,0,0,0,8,6V7H5A1,1,0,0,0,4,8V19a3,3,0,0,0,3,3H17a3,3,0,0,0,3-3V8A1,1,0,0,0,19,7ZM10,6a2,2,0,0,1,4,0V7H10Zm8,13a1,1,0,0,1-1,1H7a1,1,0,0,1-1-1V9H8v1a1,1,0,0,0,2,0V9h4v1a1,1,0,0,0,2,0V9h2Z"/>
+                  </svg>
+                  <span class="product-count roboto-mono font-bold text-[10px] sm:text-[15px] "><%= items.length %></span>
+                </div>
+              </span>
+            </a> 
+          
+        </div>
+    </div>
+    
+</nav>
+<body class=" bg-[#dad7cd]">
+    <form action="/addToCart" method="post" id="main" class="sm:px-4">
+        <input type="hidden" name="orderName" value="<%= hoodieData.hoodieName %>">
+        <input type="hidden" name="orderPrice" value="<%= hoodieData.hoodiePrice %>">
+        <input type="hidden" name="orderColor" value="null" id="orderColor">
+        <input type="hidden" name="order_id" value="<%= hoodieData._id %>">
+        <input type="hidden" name="orderImage" value="null" id="orderImage">
+
+
+
+
+        <div class="container mx-auto px-4 p-10">
+            <div class="flex flex-wrap -mx-4 justify-center items-center">
+            <!-- Product Images -->
+            <div class="flex flex-col w-full md:w-1/2 px-4 mb-4 justify-center items-center ">
+                <img src="<%= hoodieData.hoodieAllViewsImage %>" alt="Product"
+                            class="max-h-[30rem] rounded-lg mb-2 border-[0.3rem] border-[#a3b18a] border-dashed p-2 " id="mainImage">
+    
+                <div class="flex gap-4 py-4 overflow-x-scroll">
+                <img src="<%= hoodieData.hoodieAllViewsImage %>" alt="Thumbnail 1"
+                                class=" size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                onclick="changeImage(this.src)">
+    
+                <% if((hoodieData.hoodieFrontThumbnail && hoodieData.hoodieBackThumbnail && hoodieData.hoodieSideThumbnail) || (hoodieData.hoodieFrontThumbnail && hoodieData.hoodieBackThumbnail) || (hoodieData.hoodieFrontThumbnail && hoodieData.hoodieSideThumbnail) || (hoodieData.hoodieBackThumbnail && hoodieData.hoodieSideThumbnail) ){ %>
+                    <% hoodieData.hoodieColorsBack.forEach((colorBack, index) => { %>
+                        <!-- back -->
+                        <% if (colorBack.black) { %>
+                            <img src="<%= colorBack.black %>" id="<%= colorBack.black %>" alt="Back Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+                        
+                        <!-- front -->
+                        <% if (hoodieData.hoodieColorsFront[index].black) { %>
+                            <img src="<%= hoodieData.hoodieColorsFront[index].black %>" alt="Front Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+
+                        <!-- side -->
+                        <% if (hoodieData.hoodieColorsSide[index].black) { %>
+                            <img src="<%= hoodieData.hoodieColorsSide[index].black %>" alt="Front Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+    
+                        <!-- back -->
+                        <% if (colorBack.red) { %>
+                            <img src="<%= colorBack.red %>" id="<%= colorBack.red %>" alt="Back Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+                        
+                        <!-- front -->
+                        <% if (hoodieData.hoodieColorsFront[index].red) { %>
+                            <img src="<%= hoodieData.hoodieColorsFront[index].red %>" alt="Front Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+                        <!-- side -->
+                        <% if (hoodieData.hoodieColorsSide[index].red) { %>
+                            <img src="<%= hoodieData.hoodieColorsSide[index].red %>" alt="Front Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+    
+                        <!-- back -->
+                        <% if (colorBack.blue) { %>
+                            <img src="<%= colorBack.blue %>" id="<%= colorBack.blue %>" alt="Back Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+                        
+                        <!-- front -->
+                        <% if (hoodieData.hoodieColorsFront[index].blue) { %>
+                            <img src="<%= hoodieData.hoodieColorsFront[index].blue %>" alt="Front Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+
+                        <!-- side -->
+                        <% if (hoodieData.hoodieColorsSide[index].blue) { %>
+                            <img src="<%= hoodieData.hoodieColorsSide[index].blue %>" alt="Front Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+    
+                        <!-- back -->
+                        <% if (colorBack.white) { %>
+                            <img src="<%= colorBack.white %>" id="<%= colorBack.white %>" alt="Back Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+                        
+                        <!-- front -->
+                        <% if (hoodieData.hoodieColorsFront[index].white) { %>
+                            <img src="<%= hoodieData.hoodieColorsFront[index].white %>" alt="Front Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+    
+                        <!-- side -->
+                        <% if (hoodieData.hoodieColorsSide[index].white) { %>
+                            <img src="<%= hoodieData.hoodieColorsSide[index].white %>" alt="Front Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+
+                        <!-- back -->
+                        <% if (colorBack.brown) { %>
+                            <img src="<%= colorBack.brown %>" id="<%= colorBack.brown %>" alt="Back Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+                        
+                        <!-- front -->
+                        <% if (hoodieData.hoodieColorsFront[index].brown) { %>
+                            <img src="<%= hoodieData.hoodieColorsFront[index].brown %>" alt="Front Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+    
+                        <!-- side -->
+                        <% if (hoodieData.hoodieColorsSide[index].brown) { %>
+                            <img src="<%= hoodieData.hoodieColorsSide[index].brown %>" alt="Front Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+
+                        <!--back-->
+                        <% if (colorBack.pink) { %>
+                            <img src="<%= colorBack.pink %>" id="<%= colorBack.pink %>" alt="Back Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+                        
+                        <!-- front -->
+                        <% if (hoodieData.hoodieColorsFront[index].pink) { %>
+                            <img src="<%= hoodieData.hoodieColorsFront[index].pink %>" alt="Front Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+
+
+                        <!-- side -->
+                        <% if (hoodieData.hoodieColorsSide[index].pink) { %>
+                            <img src="<%= hoodieData.hoodieColorsSide[index].pink %>" alt="Front Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+
+                        <!--back-->
+                        <% if (colorBack.darkGray) { %>
+                            <img src="<%= colorBack.darkGray %>" id="<%= colorBack.darkGray %>" alt="Back Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+                        
+                        <!-- front -->
+                        <% if (hoodieData.hoodieColorsFront[index].darkGray) { %>
+                            <img src="<%= hoodieData.hoodieColorsFront[index].darkGray %>" alt="Front Thumbnail"
+                            class="kize-16  size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+
+                        <!-- side -->
+                        <% if (hoodieData.hoodieColorsSide[index].darkGray) { %>
+                            <img src="<%= hoodieData.hoodieColorsSide[index].darkGray %>" alt="Front Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+
+                        <!--back-->
+                        <% if (colorBack.lightGray) { %>
+                            <img src="<%= colorBack.lightGray %>" id="<%= colorBack.lightGray %>" alt="Back Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+                        
+                        <!-- front -->
+                        <% if (hoodieData.hoodieColorsFront[index].lightGray) { %>
+                            <img src="<%= hoodieData.hoodieColorsFront[index].lightGray %>" alt="Front Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+
+                        <!-- side -->
+                        <% if (hoodieData.hoodieColorsSide[index].lightGray) { %>
+                            <img src="<%= hoodieData.hoodieColorsSide[index].lightGray %>" alt="Front Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+                            
+                        <!--back-->
+                        <% if (colorBack.beige) { %>
+                            <img src="<%= colorBack.beige %>" id="<%= colorBack.beige %>" alt="Back Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+                        
+                        <!-- front -->
+                        <% if (hoodieData.hoodieColorsFront[index].beige) { %>
+                            <img src="<%= hoodieData.hoodieColorsFront[index].beige %>" alt="Front Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+
+                        <!-- side -->
+                        <% if (hoodieData.hoodieColorsSide[index].beige) { %>
+                            <img src="<%= hoodieData.hoodieColorsSide[index].beige %>" alt="Front Thumbnail"
+                            class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                            onclick="changeImage(this.src)">
+                        <% } %>
+    
+                
+                    <% }) %>
+                <% }else{ %>
+                    <% if(hoodieData.hoodieBackThumbnail) { %>
+                        <% hoodieData.hoodieColorsBack.forEach(color => { %>
+                            <% if (color.black) { %>
+                                <img src="<%= color.black %>" id="<%= color.black %>" alt="Thumbnail 1"
+                                class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                onclick="changeImage(this.src)">
+                            <% } %>
+                            <% if (color.red) { %>
+                                <img src="<%= color.red %>" id="<%= color.red %>" alt="Thumbnail 1"
+                                class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                onclick="changeImage(this.src)">
+                            <% } %>
+                            <% if (color.blue) { %>
+                                <img src="<%= color.blue %>" id="<%= color.blue %>" alt="Thumbnail 1"
+                                class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                onclick="changeImage(this.src)">
+                            <% } %>
+                            <% if (color.brown) { %>
+                                <img src="<%= color.brown %>" id="<%= color.brown %>" alt="Thumbnail 1"
+                                class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                onclick="changeImage(this.src)">
+                            <% } %>
+                            <% if (color.white) { %>
+                                <img src="<%= color.white %>" id="<%= color.white %>" alt="Thumbnail 1"
+                                class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                onclick="changeImage(this.src)">
+                            <% } %>
+                            <% if (color.pink) { %>
+                                <img src="<%= color.pink %>" id="<%= color.pink %>" alt="Thumbnail 1"
+                                class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                onclick="changeImage(this.src)">
+                            <% } %>
+                            <% if (color.darkGray) { %>
+                                <img src="<%= color.darkGray %>" id="<%= color.darkGray %>" alt="Thumbnail 1"
+                                class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                onclick="changeImage(this.src)">
+                            <% } %>
+                            <% if (color.lightGray) { %>
+                                <img src="<%= color.lightGray %>" id="<%= color.lightGray %>" alt="Thumbnail 1"
+                                class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                onclick="changeImage(this.src)">
+                            <% } %>
+                            <% if (color.beige) { %>
+                                <img src="<%= color.beige %>" id="<%= color.beige %>" alt="Thumbnail 1"
+                                class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                onclick="changeImage(this.src)">
+                            <% } %>
+                        <%  }) %>
+                    <% } %>
+                    <% } %>
+                    <% if(hoodieData.hoodieFrontThumbnail) { %>
+                        <% hoodieData.hoodieColorsFront.forEach(color => { %>
+                            <% if (color.black) { %>
+                                <img src="<%= color.black %>" id="<%= color.black %>" alt="Thumbnail 1"
+                                class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                onclick="changeImage(this.src)">
+                            <% } %>
+                            <% if (color.red) { %>
+                                <img src="<%= color.red %>" id="<%= color.red %>" alt="Thumbnail 1"
+                                class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                onclick="changeImage(this.src)">
+                            <% } %>
+                            <% if (color.blue) { %>
+                                <img src="<%= color.blue %>" id="<%= color.blue %>" alt="Thumbnail 1"
+                                class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                onclick="changeImage(this.src)">
+                            <% } %>
+                            <% if (color.brown) { %>
+                                <img src="<%= color.brown %>" id="<%= color.brown %>" alt="Thumbnail 1"
+                                class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                onclick="changeImage(this.src)">
+                            <% } %>
+                            <% if (color.white) { %>
+                                <img src="<%= color.white %>" id="<%= color.white %>" alt="Thumbnail 1"
+                                class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                onclick="changeImage(this.src)">
+                            <% } %>
+                            <% if (color.pink) { %>
+                                <img src="<%= color.pink %>" id="<%= color.pink %>" alt="Thumbnail 1"
+                                class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                onclick="changeImage(this.src)">
+                            <% } %>
+                            <% if (color.darkGray) { %>
+                                <img src="<%= color.darkGray %>" id="<%= color.darkGray %>" alt="Thumbnail 1"
+                                class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                onclick="changeImage(this.src)">
+                            <% } %>
+                            <% if (color.lightGray) { %>
+                                <img src="<%= color.lightGray %>" id="<%= color.lightGray %>" alt="Thumbnail 1"
+                                class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                onclick="changeImage(this.src)">
+                            <% } %>
+                            <% if (color.beige) { %>
+                                <img src="<%= color.beige %>" id="<%= color.beige %>" alt="Thumbnail 1"
+                                class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                onclick="changeImage(this.src)">
+                            <% } %>
+                        <%  }) %>
+                        <% if(hoodieData.hoodieSideThumbnail) { %>
+                            <% hoodieData.hoodieColorsSide.forEach(color => { %>
+                                <% if (color.black) { %>
+                                    <img src="<%= color.black %>" id="<%= color.black %>" alt="Thumbnail 1"
+                                    class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                    onclick="changeImage(this.src)">
+                                <% } %>
+                                <% if (color.red) { %>
+                                    <img src="<%= color.red %>" id="<%= color.red %>" alt="Thumbnail 1"
+                                    class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                    onclick="changeImage(this.src)">
+                                <% } %>
+                                <% if (color.blue) { %>
+                                    <img src="<%= color.blue %>" id="<%= color.blue %>" alt="Thumbnail 1"
+                                    class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                    onclick="changeImage(this.src)">
+                                <% } %>
+                                <% if (color.brown) { %>
+                                    <img src="<%= color.brown %>" id="<%= color.brown %>" alt="Thumbnail 1"
+                                    class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                    onclick="changeImage(this.src)">
+                                <% } %>
+                                <% if (color.white) { %>
+                                    <img src="<%= color.white %>" id="<%= color.white %>" alt="Thumbnail 1"
+                                    class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                    onclick="changeImage(this.src)">
+                                <% } %>
+                                <% if (color.pink) { %>
+                                    <img src="<%= color.pink %>" id="<%= color.pink %>" alt="Thumbnail 1"
+                                    class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                    onclick="changeImage(this.src)">
+                                <% } %>
+                                <% if (color.darkGray) { %>
+                                    <img src="<%= color.darkGray %>" id="<%= color.darkGray %>" alt="Thumbnail 1"
+                                    class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                    onclick="changeImage(this.src)">
+                                <% } %>
+                                <% if (color.lightGray) { %>
+                                    <img src="<%= color.lightGray %>" id="<%= color.lightGray %>" alt="Thumbnail 1"
+                                    class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                    onclick="changeImage(this.src)">
+                                <% } %>
+                                <% if (color.beige) { %>
+                                    <img src="<%= color.beige %>" id="<%= color.beige %>" alt="Thumbnail 1"
+                                    class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
+                                    onclick="changeImage(this.src)">
+                                <% } %>
+                            <%  }) %>
+                    <% } %>
+                    
+                <% } %>
+                            
+                
+                </div>
+            </div>
+        
+            <!-- Product Details -->
+            <div class="w-full md:w-1/2 px-4">
+                <h2 class="text-xl roboto-mono font-bold mb-2"><%= hoodieData.hoodieName %></h2>
+                <div class="mb-4">
+                <span class="text-lg roboto-mono font-bold mr-2">$<%= hoodieData.hoodiePrice %></span>
+                <!-- <span class="text-gray-500 line-through">$399.99</span> -->
+                </div>
+    
+                <div>
+                <p class="text-sm text-gray-600 roboto-mono">Description: </p>
+                <p class="text-gray-500 roboto-mono mb-3 text-xs"><%= hoodieData.hoodieDescription %></p>
+            </div>
+        
+                
+        
+            <div class="mb-4 flex flex-row justify-between p-2">
+                <div class="">
+                    <h3 class="text-xs font-semibold roboto-mono mb-1">Choose Color:</h3>
+                    <div class="grid grid-cols-3 mt-[2px] gap-3 ml-1 cursor-pointer">
+                        <% if(hoodieData.hoodieColorsBack.length !== 0){ %>
+                            <% hoodieData.hoodieColorsBack.forEach(color => { %>
+                                <% if (color.red) { %>
+                                    <div onclick="document.getElementById('<%= color.red %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.red %>').click(); }, 10);" value-image="<%= color.red %>" value="red" class="colorSelector w-4 h-4 bg-red-700 transition-all  rounded-full block ring-red-700 ring-offset-1 " ></div>
+                                <% } %>
+                                <% if (color.black) { %>
+                                    <div onclick="document.getElementById('<%= color.black %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.black %>').click(); }, 10);" value-image="<%= color.black %>" value="black" class="colorSelector w-4 h-4 bg-black transition-all rounded-full block ring-black  ring-offset-1 " ></div>
+                                <% } %>
+                                <% if (color.blue) { %>
+                                    <div onclick="document.getElementById('<%= color.blue %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.blue %>').click(); }, 10);" value-image="<%= color.blue %>" value="blue" class="colorSelector w-4 h-4 bg-blue-600 transition-all rounded-full block ring-blue-600  ring-offset-1 " ></div>
+                                <% } %>
+                                <% if (color.white) { %>
+                                    <div onclick="document.getElementById('<%= color.white %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.white %>').click(); }, 10);" value-image="<%= color.white %>" value="white" class="colorSelector w-4 h-4 bg-white transition-all rounded-full block ring-white  ring-offset-1 " ></div>
+                                <% } %>
+                                <% if (color.brown) { %>
+                                    <div onclick="document.getElementById('<%= color.brown %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.brown %>').click(); }, 10);" value-image="<%= color.brown %>" value="brown" class="colorSelector w-4 h-4 bg-orange-900 transition-all rounded-full block ring-orange-900 ring-offset-1 " ></div>
+                                <% } %>
+                                <% if (color.darkGray) { %>
+                                    <div onclick="document.getElementById('<%= color.darkGray %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.darkGray %>').click(); }, 10);" value-image="<%= color.darkGray %>" value="darkGray" class="colorSelector w-4 h-4 bg-gray-700 transition-all rounded-full block ring-gray-700 ring-offset-1 " ></div>
+                                <% } %>
+                                <% if (color.lightGray) { %>
+                                    <div onclick="document.getElementById('<%= color.lightGray %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.lightGray %>').click(); }, 10);" value-image="<%= color.lightGray %>" value="lightGray" class="colorSelector w-4 h-4 bg-gray-500 transition-all rounded-full block ring-gray-500 ring-offset-1 " ></div>
+                                <% } %>
+                                <% if (color.pink) { %>
+                                    <div onclick="document.getElementById('<%= color.pink %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.pink %>').click(); }, 10);" value-image="<%= color.pink %>" value="pink" class="colorSelector w-4 h-4 bg-pink-500 transition-all rounded-full block ring-pink-500 ring-offset-1 " ></div>
+                                <% } %>
+                                <% if (color.beige) { %>
+                                    <div onclick="document.getElementById('<%= color.beige %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.beige %>').click(); }, 10);" value-image="<%= color.beige %>" value="beige" class="colorSelector w-4 h-4 bg-[#ede8d0] transition-all rounded-full block ring-[#ede8d0] ring-offset-1 " ></div>
+                                <% } %>
+                            <% }) %>
+                        <% }else if (hoodieData.hoodieColorsFront.length !== 0){ %>
+                            <% hoodieData.hoodieColorsFront.forEach(color => { %>
+                                <% if (color.red) { %>
+                                    <div onclick="document.getElementById('<%= color.red %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.red %>').click(); }, 10);" value-image="<%= color.red %>" value="red" class="colorSelector w-4 h-4 bg-red-700 transition-all  rounded-full block ring-red-700 ring-offset-1 " ></div>
+                                <% } %>
+                                <% if (color.black) { %>
+                                    <div onclick="document.getElementById('<%= color.black %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.black %>').click(); }, 10);" value-image="<%= color.black %>" value="black" class="colorSelector w-4 h-4 bg-black transition-all rounded-full block ring-black  ring-offset-1 " ></div>
+                                <% } %>
+                                <% if (color.blue) { %>
+                                    <div onclick="document.getElementById('<%= color.blue %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.blue %>').click(); }, 10);" value-image="<%= color.blue %>" value="blue" class="colorSelector w-4 h-4 bg-blue-600 transition-all rounded-full block ring-blue-600  ring-offset-1 " ></div>
+                                <% } %>
+                                <% if (color.white) { %>
+                                    <div onclick="document.getElementById('<%= color.white %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.white %>').click(); }, 10);" value-image="<%= color.white %>" value="white" class="colorSelector w-4 h-4 bg-white transition-all rounded-full block ring-white  ring-offset-1 " ></div>
+                                <% } %>
+                                <% if (color.brown) { %>
+                                    <div onclick="document.getElementById('<%= color.brown %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.brown %>').click(); }, 10);" value-image="<%= color.brown %>" value="brown" class="colorSelector w-4 h-4 bg-orange-900 transition-all rounded-full block ring-orange-900 ring-offset-1 " ></div>
+                                <% } %>
+                                <% if (color.darkGray) { %>
+                                    <div onclick="document.getElementById('<%= color.darkGray %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.darkGray %>').click(); }, 10);" value-image="<%= color.darkGray %>" value="darkGray" class="colorSelector w-4 h-4 bg-gray-700 transition-all rounded-full block ring-gray-700 ring-offset-1 " ></div>
+                                <% } %>
+                                <% if (color.lightGray) { %>
+                                    <div onclick="document.getElementById('<%= color.lightGray %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.lightGray %>').click(); }, 10);" value-image="<%= color.lightGray %>" value="lightGray" class="colorSelector w-4 h-4 bg-gray-500 transition-all rounded-full block ring-gray-500 ring-offset-1 " ></div>
+                                <% } %>
+                                <% if (color.pink) { %>
+                                    <div onclick="document.getElementById('<%= color.pink %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.pink %>').click(); }, 10);" value-image="<%= color.pink %>" value="pink" class="colorSelector w-4 h-4 bg-pink-500 transition-all rounded-full block ring-pink-500 ring-offset-1 " ></div>
+                                <% } %>
+                                <% if (color.beige) { %>
+                                    <div onclick="document.getElementById('<%= color.beige %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.beige %>').click(); }, 10);" value-image="<%= color.beige %>" value="beige" class="colorSelector w-4 h-4 bg-[#ede8d0] transition-all rounded-full block ring-[#ede8d0] ring-offset-1 " ></div>
+                                <% } %>
+        
+                            <% }) %>
+                        <% } else if ( hoodieData.hoodieColorsSide.length !== 0){%>
+                            <% hoodieData.hoodieColorsFront.forEach(color => { %>
+                                <% if (color.red) { %>
+                                    <div onclick="document.getElementById('<%= color.red %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.red %>').click(); }, 10);" value-image="<%= color.red %>" value="red" class="colorSelector w-4 h-4 bg-red-700 transition-all  rounded-full block ring-red-700 ring-offset-1 " ></div>
+                                <% } %>
+                                <% if (color.black) { %>
+                                    <div onclick="document.getElementById('<%= color.black %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.black %>').click(); }, 10);" value-image="<%= color.black %>" value="black" class="colorSelector w-4 h-4 bg-black transition-all rounded-full block ring-black  ring-offset-1 " ></div>
+                                <% } %>
+                                <% if (color.blue) { %>
+                                    <div onclick="document.getElementById('<%= color.blue %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.blue %>').click(); }, 10);" value-image="<%= color.blue %>" value="blue" class="colorSelector w-4 h-4 bg-blue-600 transition-all rounded-full block ring-blue-600  ring-offset-1 " ></div>
+                                <% } %>
+                                <% if (color.white) { %>
+                                    <div onclick="document.getElementById('<%= color.white %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.white %>').click(); }, 10);" value-image="<%= color.white %>" value="white" class="colorSelector w-4 h-4 bg-white transition-all rounded-full block ring-white  ring-offset-1 " ></div>
+                                <% } %>
+                                <% if (color.brown) { %>
+                                    <div onclick="document.getElementById('<%= color.brown %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.brown %>').click(); }, 10);" value-image="<%= color.brown %>" value="brown" class="colorSelector w-4 h-4 bg-orange-900 transition-all rounded-full block ring-orange-900 ring-offset-1 " ></div>
+                                <% } %>
+                                <% if (color.darkGray) { %>
+                                    <div onclick="document.getElementById('<%= color.darkGray %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.darkGray %>').click(); }, 10);" value-image="<%= color.darkGray %>" value="darkGray" class="colorSelector w-4 h-4 bg-gray-700 transition-all rounded-full block ring-gray-700 ring-offset-1 " ></div>
+                                <% } %>
+                                <% if (color.lightGray) { %>
+                                    <div onclick="document.getElementById('<%= color.lightGray %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.lightGray %>').click(); }, 10);" value-image="<%= color.lightGray %>" value="lightGray" class="colorSelector w-4 h-4 bg-gray-500 transition-all rounded-full block ring-gray-500 ring-offset-1 " ></div>
+                                <% } %>
+                                <% if (color.pink) { %>
+                                    <div onclick="document.getElementById('<%= color.pink %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.pink %>').click(); }, 10);" value-image="<%= color.pink %>" value="pink" class="colorSelector w-4 h-4 bg-pink-500 transition-all rounded-full block ring-pink-500 ring-offset-1 " ></div>
+                                <% } %>
+                                <% if (color.beige) { %>
+                                    <div onclick="document.getElementById('<%= color.beige %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.beige %>').click(); }, 10);" value-image="<%= color.beige %>" value="beige" class="colorSelector w-4 h-4 bg-[#ede8d0] transition-all rounded-full block ring-[#ede8d0] ring-offset-1 " ></div>
+                                <% } %>
+                            <% }) %>
+                        <% } %>
+                        
+                    </div>
+                </div>
+
+                
+    
+                <div>
+                    <label for="quantity" class="block text-xs font-semibold text-gray-700 mb-1 roboto-mono">Choose Size:</label>
+                    <select name="orderSize" class=" appearance-none w-12 text-center rounded-md border-gray-300  shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                        <option selected value="null">sizes</option>
+                        <% hoodieData.hoodieSizes.forEach(size => { %>
+                            <option value="<%= size.size %>"><%= size.size%></option>
+                        <% }); %>
+                    </select>
+                </div>
+                <div>
+                    <label for="quantity" class="block text-xs font-semibold text-gray-700 mb-1 roboto-mono">Quantity:</label>
+                    <input type="number" id="quantity" name="orderQuantity" min="1" value="1" max="10"
+                                class="w-12 text-center rounded-md border-gray-300  shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                
+                </div>
+            </div>
+
+            <% if(!hoodieData.hoodieFrontThumbnail || !hoodieData.hoodieBackThumbnail){ %>
+                <h4 class="roboto-mono text-sm font-bold">Don't like the design place?</h4>
+
+                <div class="flex flex-row justify-start gap-1 mt-1">
+    
+                    <input type="checkbox" name="switchValue" value="true" > 
+                    <label class="roboto-mono text-xs font-semibold mt-[2.5px]">Request print on the other side.</label><br>
+    
+                </div>
+            <% } %>
+
+                <div class="flex flex-row justify-between mb-2 mt-2">
+                <button
+                    class="addToCartBTn bg-indigo-600 text-xs flex gap-2 items-center text-white roboto-mono px-3 py-2 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+                    </svg>
+                    Add to Cart
+                </button>
+                <button
+                    class="wtsp bg-green-400 text-xs flex gap-2 items-center text-white roboto-mono px-3 py-2 rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2">
+                    <svg fill="#075E54" height="25px" width="25px" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
+                        viewBox="0 0 308 308" xml:space="preserve">
+                    <g id="XMLID_468_">
+                        <path id="XMLID_469_" d="M227.904,176.981c-0.6-0.288-23.054-11.345-27.044-12.781c-1.629-0.585-3.374-1.156-5.23-1.156
+                            c-3.032,0-5.579,1.511-7.563,4.479c-2.243,3.334-9.033,11.271-11.131,13.642c-0.274,0.313-0.648,0.687-0.872,0.687
+                            c-0.201,0-3.676-1.431-4.728-1.888c-24.087-10.463-42.37-35.624-44.877-39.867c-0.358-0.61-0.373-0.887-0.376-0.887
+                            c0.088-0.323,0.898-1.135,1.316-1.554c1.223-1.21,2.548-2.805,3.83-4.348c0.607-0.731,1.215-1.463,1.812-2.153
+                            c1.86-2.164,2.688-3.844,3.648-5.79l0.503-1.011c2.344-4.657,0.342-8.587-0.305-9.856c-0.531-1.062-10.012-23.944-11.02-26.348
+                            c-2.424-5.801-5.627-8.502-10.078-8.502c-0.413,0,0,0-1.732,0.073c-2.109,0.089-13.594,1.601-18.672,4.802
+                            c-5.385,3.395-14.495,14.217-14.495,33.249c0,17.129,10.87,33.302,15.537,39.453c0.116,0.155,0.329,0.47,0.638,0.922
+                            c17.873,26.102,40.154,45.446,62.741,54.469c21.745,8.686,32.042,9.69,37.896,9.69c0.001,0,0.001,0,0.001,0
+                            c2.46,0,4.429-0.193,6.166-0.364l1.102-0.105c7.512-0.666,24.02-9.22,27.775-19.655c2.958-8.219,3.738-17.199,1.77-20.458
+                            C233.168,179.508,230.845,178.393,227.904,176.981z"/>
+                        <path id="XMLID_470_" d="M156.734,0C73.318,0,5.454,67.354,5.454,150.143c0,26.777,7.166,52.988,20.741,75.928L0.212,302.716
+                            c-0.484,1.429-0.124,3.009,0.933,4.085C1.908,307.58,2.943,308,4,308c0.405,0,0.813-0.061,1.211-0.188l79.92-25.396
+                            c21.87,11.685,46.588,17.853,71.604,17.853C240.143,300.27,308,232.923,308,150.143C308,67.354,240.143,0,156.734,0z
+                            M156.734,268.994c-23.539,0-46.338-6.797-65.936-19.657c-0.659-0.433-1.424-0.655-2.194-0.655c-0.407,0-0.815,0.062-1.212,0.188
+                            l-40.035,12.726l12.924-38.129c0.418-1.234,0.209-2.595-0.561-3.647c-14.924-20.392-22.813-44.485-22.813-69.677
+                            c0-65.543,53.754-118.867,119.826-118.867c66.064,0,119.812,53.324,119.812,118.867
+                            C276.546,215.678,222.799,268.994,156.734,268.994z"/>
+                    </g>
+                    </svg>
+                    More info
+                </button>
+                <button
+                    class="bg-gray-200 text-xs flex gap-2 backBtn items-center roboto-mono text-gray-800 px-3 py-2 rounded-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2">
+                    Back
+                </button>
+                </div>
+        
+                <div>
+                <h3 class="text-lg font-semibold mb-2">Key Features:</h3>
+                <ul class="list-disc list-inside text-gray-700">
+                    <li>High quality hood strands</li>
+                    <li>Fleece inside to ensure warmth</li>
+                    <li>100% cotton</li>
+                    <li>Turkish fabric</li>
+                    <li>Heavy in weight</li>
+                </ul>
+                </div>
+            </div>
+            </div>
+        </div>
+    </form>
+    
+      
+    <script>
+        function changeImage(src) {
+            document.getElementById('mainImage').src = src;
+        }
+
+        function getSelectedColor() {
+            const colors = document.querySelectorAll(".colorSelector");
+            for (let color of colors) {
+                if (color.classList.contains("ring-4")) {
+                    orderImage.value = color.getAttribute("value-image");
+                    
+                    return color.getAttribute("value"); // Return the value of the selected color
+                }
+            }
+            return "null"; // If no color with "ring-4" is found
+        }
+
+
+        const backBtn = document.querySelector(".backBtn");
+        const addToCartBtn = document.querySelector(".addToCartBTn");
+        const orderColor = document.getElementById("orderColor");
+        const main = document.getElementById("main");
+        const orderImage = document.getElementById("orderImage");
+        const wtspBtn = document.querySelector(".wtsp");
+
+        backBtn.addEventListener("click", (event)=>{
+            event.preventDefault();
+            window.location.href = "/";
+        });
+
+        addToCartBtn.addEventListener("click", async(event)=>{
+            event.preventDefault();
+            const color = await getSelectedColor();
+            orderColor.value = color;
+            main.submit();
+
+        });
+
+        wtspBtn.addEventListener("click", (event)=>{
+            event.preventDefault();
+            window.location.href = "https://wa.me/96176736785";
+        });
+
+
+            
+    </script>
+    
+    <script>
+    const colors = document.querySelectorAll(".colorSelector");
+        colors.forEach(color => {
+            color.addEventListener("click", () => {
+                colors.forEach(c => c.classList.remove("ring-4"));
+                color.classList.add("ring-4");
+            });
+        });
+    </script>
+</body>
+</html>
+<script>
+    if (localStorage.getItem('itemRejectedToast') === 'true') {
+      // Show the toast
+      Swal.fire({
+        title: 'Error',
+        text: 'Please make sure to choose a color, size, and quantity.',
+        icon: 'error',
+        timer: 3000,
+        showConfirmButton: false
+      });
+      
+      // Remove the flag from localStorage
+      localStorage.removeItem('itemRejectedToast');
+    }
+</script>
