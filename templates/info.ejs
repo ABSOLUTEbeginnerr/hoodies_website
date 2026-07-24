@@ -105,7 +105,7 @@
                             hoodieData.hoodieSideThumbnail) ){ %>
                             <% hoodieData.hoodieColorsBack.forEach((colorBack,
                             index) => { %>
-                            <!-- back -->
+
                             <% if (colorBack.black) { %>
                             <img src="<%= colorBack.black %>"
                                 id="<%= colorBack.black %>" alt="Back Thumbnail"
@@ -113,7 +113,6 @@
                                 onclick="changeImage(this.src)">
                             <% } %>
 
-                            <!-- front -->
                             <% if (hoodieData.hoodieColorsFront[index].black) {
                             %>
                             <img
@@ -123,7 +122,6 @@
                                 onclick="changeImage(this.src)">
                             <% } %>
 
-                            <!-- side -->
                             <% if (hoodieData.hoodieColorsSide[index].black) {
                             %>
                             <img
@@ -133,7 +131,6 @@
                                 onclick="changeImage(this.src)">
                             <% } %>
 
-                            <!-- back -->
                             <% if (colorBack.red) { %>
                             <img src="<%= colorBack.red %>"
                                 id="<%= colorBack.red %>" alt="Back Thumbnail"
@@ -141,7 +138,6 @@
                                 onclick="changeImage(this.src)">
                             <% } %>
 
-                            <!-- front -->
                             <% if (hoodieData.hoodieColorsFront[index].red) { %>
                             <img
                                 src="<%= hoodieData.hoodieColorsFront[index].red %>"
@@ -149,7 +145,7 @@
                                 class="   size-20 object-cover rounded-md cursor-pointer opacity-60 hover:opacity-100 transition duration-300"
                                 onclick="changeImage(this.src)">
                             <% } %>
-                            <!-- side -->
+
                             <% if (hoodieData.hoodieColorsSide[index].red) { %>
                             <img
                                 src="<%= hoodieData.hoodieColorsSide[index].red %>"
@@ -158,7 +154,6 @@
                                 onclick="changeImage(this.src)">
                             <% } %>
 
-                            <!-- back -->
                             <% if (colorBack.blue) { %>
                             <img src="<%= colorBack.blue %>"
                                 id="<%= colorBack.blue %>" alt="Back Thumbnail"
@@ -166,7 +161,6 @@
                                 onclick="changeImage(this.src)">
                             <% } %>
 
-                            <!-- front -->
                             <% if (hoodieData.hoodieColorsFront[index].blue) {
                             %>
                             <img
@@ -176,7 +170,6 @@
                                 onclick="changeImage(this.src)">
                             <% } %>
 
-                            <!-- side -->
                             <% if (hoodieData.hoodieColorsSide[index].blue) { %>
                             <img
                                 src="<%= hoodieData.hoodieColorsSide[index].blue %>"
@@ -185,7 +178,6 @@
                                 onclick="changeImage(this.src)">
                             <% } %>
 
-                            <!-- back -->
                             <% if (colorBack.white) { %>
                             <img src="<%= colorBack.white %>"
                                 id="<%= colorBack.white %>" alt="Back Thumbnail"
@@ -193,7 +185,6 @@
                                 onclick="changeImage(this.src)">
                             <% } %>
 
-                            <!-- front -->
                             <% if (hoodieData.hoodieColorsFront[index].white) {
                             %>
                             <img
@@ -203,7 +194,6 @@
                                 onclick="changeImage(this.src)">
                             <% } %>
 
-                            <!-- side -->
                             <% if (hoodieData.hoodieColorsSide[index].white) {
                             %>
                             <img
@@ -213,7 +203,6 @@
                                 onclick="changeImage(this.src)">
                             <% } %>
 
-                            <!-- back -->
                             <% if (colorBack.brown) { %>
                             <img src="<%= colorBack.brown %>"
                                 id="<%= colorBack.brown %>" alt="Back Thumbnail"
@@ -221,7 +210,6 @@
                                 onclick="changeImage(this.src)">
                             <% } %>
 
-                            <!-- front -->
                             <% if (hoodieData.hoodieColorsFront[index].brown) {
                             %>
                             <img
@@ -231,7 +219,6 @@
                                 onclick="changeImage(this.src)">
                             <% } %>
 
-                            <!-- side -->
                             <% if (hoodieData.hoodieColorsSide[index].brown) {
                             %>
                             <img
@@ -241,7 +228,6 @@
                                 onclick="changeImage(this.src)">
                             <% } %>
 
-                            <!--back-->
                             <% if (colorBack.pink) { %>
                             <img src="<%= colorBack.pink %>"
                                 id="<%= colorBack.pink %>" alt="Back Thumbnail"
@@ -249,7 +235,6 @@
                                 onclick="changeImage(this.src)">
                             <% } %>
 
-                            <!-- front -->
                             <% if (hoodieData.hoodieColorsFront[index].pink) {
                             %>
                             <img
@@ -259,7 +244,6 @@
                                 onclick="changeImage(this.src)">
                             <% } %>
 
-                            <!-- side -->
                             <% if (hoodieData.hoodieColorsSide[index].pink) { %>
                             <img
                                 src="<%= hoodieData.hoodieColorsSide[index].pink %>"
@@ -268,7 +252,6 @@
                                 onclick="changeImage(this.src)">
                             <% } %>
 
-                            <!--back-->
                             <% if (colorBack.darkGray) { %>
                             <img src="<%= colorBack.darkGray %>"
                                 id="<%= colorBack.darkGray %>"
@@ -277,7 +260,6 @@
                                 onclick="changeImage(this.src)">
                             <% } %>
 
-                            <!-- front -->
                             <% if (hoodieData.hoodieColorsFront[index].darkGray)
                             { %>
                             <img
@@ -287,7 +269,6 @@
                                 onclick="changeImage(this.src)">
                             <% } %>
 
-                            <!-- side -->
                             <% if (hoodieData.hoodieColorsSide[index].darkGray)
                             { %>
                             <img
@@ -297,7 +278,6 @@
                                 onclick="changeImage(this.src)">
                             <% } %>
 
-                            <!--back-->
                             <% if (colorBack.lightGray) { %>
                             <img src="<%= colorBack.lightGray %>"
                                 id="<%= colorBack.lightGray %>"
@@ -306,7 +286,6 @@
                                 onclick="changeImage(this.src)">
                             <% } %>
 
-                            <!-- front -->
                             <% if
                             (hoodieData.hoodieColorsFront[index].lightGray) { %>
                             <img
@@ -316,7 +295,6 @@
                                 onclick="changeImage(this.src)">
                             <% } %>
 
-                            <!-- side -->
                             <% if (hoodieData.hoodieColorsSide[index].lightGray)
                             { %>
                             <img
@@ -326,7 +304,6 @@
                                 onclick="changeImage(this.src)">
                             <% } %>
 
-                            <!--back-->
                             <% if (colorBack.beige) { %>
                             <img src="<%= colorBack.beige %>"
                                 id="<%= colorBack.beige %>" alt="Back Thumbnail"
@@ -334,7 +311,6 @@
                                 onclick="changeImage(this.src)">
                             <% } %>
 
-                            <!-- front -->
                             <% if (hoodieData.hoodieColorsFront[index].beige) {
                             %>
                             <img
@@ -344,7 +320,6 @@
                                 onclick="changeImage(this.src)">
                             <% } %>
 
-                            <!-- side -->
                             <% if (hoodieData.hoodieColorsSide[index].beige) {
                             %>
                             <img
@@ -567,8 +542,7 @@
                                     <% if(hoodieData.hoodieColorsBack.length !==
                                     0){ %>
                                     <%
-                                    hoodieData.hoodieColorsBack.forEach((color)
-                                    => { %>
+                                    hoodieData.hoodieColorsBack.forEach((color) => { %>
                                     <% if (color.red) { %>
                                     <div
                                         onclick="document.getElementById('<%= color.red %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.red %>').click(); }, 10);"
@@ -637,8 +611,7 @@
                                     (hoodieData.hoodieColorsFront.length !== 0){
                                     %>
                                     <%
-                                    hoodieData.hoodieColorsFront.forEach((color)
-                                    => { %>
+                                    hoodieData.hoodieColorsFront.forEach((color) => { %>
                                     <% if (color.red) { %>
                                     <div
                                         onclick="document.getElementById('<%= color.red %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.red %>').click(); }, 10);"
@@ -707,8 +680,7 @@
                                     <% } else if (
                                     hoodieData.hoodieColorsSide.length !== 0){%>
                                     <%
-                                    hoodieData.hoodieColorsFront.forEach((color)
-                                    => { %>
+                                    hoodieData.hoodieColorsFront.forEach((color) => { %>
                                     <% if (color.red) { %>
                                     <div
                                         onclick="document.getElementById('<%= color.red %>').scrollIntoView({ behavior: 'smooth' }); setTimeout(function() { document.getElementById('<%= color.red %>').click(); }, 10);"
